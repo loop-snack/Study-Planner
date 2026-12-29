@@ -1,32 +1,36 @@
 ﻿# Study Planner
 
-A responsive study task management application built using HTML, CSS and JavaScript.
+A web-based application designed to help students organize academic tasks and track study progress.
 
 ## Features
-- Add, edit and delete study tasks.
-- Organize tasks by subject.
-- Set deadlines and priorities.
-- Mark tasks as completed or pending.
-- Track completion percentage.
-- Search tasks and subjects.
-- Filter by status and priority.
-- Save tasks in browser LocalStorage.
+- Organize study tasks.
+- Track completed and pending tasks.
+- Calculate study progress.
+- Filter tasks by priority.
+- Generate weekly study summaries.
+- Export study information.
 
 ## Technologies
-- HTML5
-- CSS3
+- HTML
+- CSS
 - JavaScript
-- LocalStorage
+- Browser Local Storage
 
-## How to Run
-Open index.html in your web browser.
-# Study Planner improvements
+## Run
+Open `index.html` in a browser.
 
-## New improvements
-- CSV export for study tasks
-- Task priority management
-- Deadline tracking
-- Search and filtering
-- Progress dashboard
-- Persistent browser storage
-- Responsive interface
+## Project Structure
+- `index.html` - Application interface
+- `study-utils.js` - Study utility functions
+- `storage.js` - Data storage
+- `dashboard.js` - Dashboard calculations
+- `tests/` - Automated tests
+
+## Future Improvements
+- User authentication
+- Cloud synchronization
+- Calendar integration
+- Study reminders
+
+## Developer
+B.Tech Computer Science and Engineering Student
