@@ -20,3 +20,13 @@ A responsive study task management application built using HTML, CSS and JavaScr
 
 ## How to Run
 Open index.html in your web browser.
+# Study Planner improvements
+
+## New improvements
+- CSV export for study tasks
+- Task priority management
+- Deadline tracking
+- Search and filtering
+- Progress dashboard
+- Persistent browser storage
+- Responsive interface
