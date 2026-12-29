@@ -313,3 +313,22 @@ function getStudyGoalProgress(actualHours, targetHours) {
 function getRemainingStudyHours(actualHours, targetHours) {
     return Math.max(0, Number(targetHours) - Number(actualHours));
 }
+function isValidDeadline(deadline) {
+    return !Number.isNaN(new Date(deadline).getTime());
+}
+
+function getDaysUntilDeadline(deadline) {
+    const difference = new Date(deadline) - new Date();
+    return Math.ceil(difference / (1000 * 60 * 60 * 24));
+}
+
+function getTasksDueThisMonth(tasks) {
+    const now = new Date();
+
+    return tasks.filter(task => {
+        const date = new Date(task.deadline);
+        return !task.completed &&
+            date.getMonth() === now.getMonth() &&
+            date.getFullYear() === now.getFullYear();
+    });
+}

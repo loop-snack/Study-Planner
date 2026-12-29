@@ -1,0 +1,24 @@
+{
+  "name": "study-planner",
+  "version": "1.0.0",
+  "description": "A responsive study task management application built using HTML, CSS and JavaScript.",
+  "main": "script.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/loop-snack/Study-Planner.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/loop-snack/Study-Planner/issues"
+  },
+  "homepage": "https://github.com/loop-snack/Study-Planner#readme"
+}
