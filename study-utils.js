@@ -158,3 +158,29 @@ function getStudyStreak(sessions) {
     }
     return streak;
 }
+function validateStudySession(session) {
+    return Boolean(
+        session.subject &&
+        Number(session.hours) > 0 &&
+        session.date
+    );
+}
+
+function getStudySessionCount(sessions) {
+    return sessions.length;
+}
+
+function getSubjectStudyHours(sessions) {
+    return sessions.reduce((result, session) => {
+        const subject = session.subject || "Other";
+        result[subject] = (result[subject] || 0) + Number(session.hours || 0);
+        return result;
+    }, {});
+}
+
+function getMostStudiedSubject(sessions) {
+    const hours = getSubjectStudyHours(sessions);
+    const subjects = Object.entries(hours);
+    if (!subjects.length) return null;
+    return subjects.sort((a, b) => b[1] - a[1])[0][0];
+}
