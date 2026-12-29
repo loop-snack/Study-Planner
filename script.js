@@ -182,3 +182,10 @@ function getCompletionPercentage() {
     const completed = tasks.filter(t => t.completed).length;
     return Math.round(completed / tasks.length * 100);
 }
+
+// Calculate study task completion percentage
+function getCompletionPercentage() {
+    if (!tasks.length) return 0;
+    const completed = tasks.filter(t => t.completed).length;
+    return Math.round(completed / tasks.length * 100);
+}
