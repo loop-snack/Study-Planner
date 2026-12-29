@@ -119,3 +119,42 @@ function getTasksDueToday(tasks) {
         new Date(task.deadline).toDateString() === today
     );
 }
+function getWeeklyStudyHours(sessions) {
+    const weekAgo = new Date();
+    weekAgo.setDate(weekAgo.getDate() - 7);
+
+    return sessions
+        .filter(s => new Date(s.date) >= weekAgo)
+        .reduce((sum, s) => sum + Number(s.hours || 0), 0);
+}
+
+function getSubjectProgress(tasks) {
+    const subjects = {};
+
+    tasks.forEach(task => {
+        const subject = task.subject || "Other";
+        if (!subjects[subject]) subjects[subject] = { total: 0, completed: 0 };
+        subjects[subject].total++;
+        if (task.completed) subjects[subject].completed++;
+    });
+
+    return subjects;
+}
+
+function getPendingTaskCount(tasks) {
+    return tasks.filter(task => !task.completed).length;
+}
+
+function getStudyStreak(sessions) {
+    const dates = new Set(sessions.map(s =>
+        new Date(s.date).toDateString()
+    ));
+    let streak = 0;
+    const day = new Date();
+
+    while (dates.has(day.toDateString())) {
+        streak++;
+        day.setDate(day.getDate() - 1);
+    }
+    return streak;
+}
