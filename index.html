@@ -63,8 +63,21 @@
 <script src="task-filters.js"></script>
 <script src="weekly-report.js"></script>
 <script src="export.js"></script>
-<script src="priority.js"></script><script src="daily-goal.js"></script></body>
+<script src="priority.js"></script><script src="daily-goal.js"></script><section id="studyExtraControls">
+    <h3>Task Management</h3>
+    <label for="studyPriorityFilter">Filter by priority:</label>
+    <select id="studyPriorityFilter">
+        <option value="">All priorities</option>
+        <option value="high">High</option>
+        <option value="medium">Medium</option>
+        <option value="low">Low</option>
+    </select>
+    <button type="button" id="studyExportButton">Export tasks</button>
+    <p id="studyGoalMessage"></p>
+</section>
+</body>
 </html>
+
 
 
 
