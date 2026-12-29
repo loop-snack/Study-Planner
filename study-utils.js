@@ -205,3 +205,22 @@ function getNextDeadline(tasks) {
 
     return pending.length ? pending[0] : null;
 }
+function getStudyCompletionPercentage(tasks) {
+    return tasks.length
+        ? Math.round(tasks.filter(t => t.completed).length / tasks.length * 100)
+        : 0;
+}
+
+function getStudyHoursByDay(sessions) {
+    return sessions.reduce((result, session) => {
+        const day = new Date(session.date).toDateString();
+        result[day] = (result[day] || 0) + Number(session.hours || 0);
+        return result;
+    }, {});
+}
+
+function getStudySessionAverage(sessions) {
+    return sessions.length
+        ? sessions.reduce((sum, s) => sum + Number(s.hours || 0), 0) / sessions.length
+        : 0;
+}
