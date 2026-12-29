@@ -175,3 +175,10 @@ function isTaskOverdue(task) {
     if (!task.deadline || task.completed) return false;
     return new Date(task.deadline) < new Date().setHours(0,0,0,0);
 }
+
+// Calculate study task completion percentage
+function getCompletionPercentage() {
+    if (!tasks.length) return 0;
+    const completed = tasks.filter(t => t.completed).length;
+    return Math.round(completed / tasks.length * 100);
+}
