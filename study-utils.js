@@ -291,3 +291,25 @@ function getTaskCompletionBySubject(tasks) {
         return result;
     }, {});
 }
+function getTasksDueWithinHours(tasks, hours = 24) {
+    const now = Date.now();
+    const deadline = now + hours * 60 * 60 * 1000;
+
+    return tasks.filter(task => {
+        const time = new Date(task.deadline).getTime();
+        return !task.completed && time >= now && time <= deadline;
+    });
+}
+
+function getStudyGoalProgress(actualHours, targetHours) {
+    if (Number(targetHours) <= 0) return 0;
+
+    return Math.min(
+        100,
+        Math.round(Number(actualHours) / Number(targetHours) * 100)
+    );
+}
+
+function getRemainingStudyHours(actualHours, targetHours) {
+    return Math.max(0, Number(targetHours) - Number(actualHours));
+}
