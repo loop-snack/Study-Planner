@@ -31,3 +31,49 @@ function getTaskStatistics(tasks) {
         progress: calculateStudyProgress(tasks)
     };
 }
+function getOverdueTasks(tasks) {
+    const today = new Date();
+
+    return tasks.filter(task =>
+        !task.completed && new Date(task.deadline) < today
+    );
+}
+
+function getUpcomingTasks(tasks, days = 7) {
+    const today = new Date();
+    const limit = new Date();
+    limit.setDate(today.getDate() + days);
+
+    return tasks.filter(task => {
+        const deadline = new Date(task.deadline);
+        return !task.completed && deadline >= today && deadline <= limit;
+    });
+}
+
+function calculateAverageStudyHours(sessions) {
+    if (!sessions.length) return 0;
+
+    const total = sessions.reduce(
+        (sum, session) => sum + Number(session.hours), 0
+    );
+
+    return Number((total / sessions.length).toFixed(2));
+}
+
+function getLongestStudySession(sessions) {
+    if (!sessions.length) return null;
+
+    return sessions.reduce((longest, session) =>
+        Number(session.hours) > Number(longest.hours) ? session : longest
+    );
+}
+
+function getStudySummary(tasks, sessions) {
+    return {
+        totalTasks: tasks.length,
+        completedTasks: tasks.filter(task => task.completed).length,
+        overdueTasks: getOverdueTasks(tasks).length,
+        totalStudyHours: getTotalStudyHours(sessions),
+        averageStudyHours: calculateAverageStudyHours(sessions)
+    };
+}
