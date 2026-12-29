@@ -1,0 +1,83 @@
+﻿* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f5fa;
+    color: #27334a;
+    line-height: 1.6;
+}
+header {
+    background: #344b91;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+}
+header h1 { margin-bottom: 5px; }
+main {
+    max-width: 1050px;
+    margin: 30px auto;
+    padding: 0 18px;
+}
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+}
+.card, .panel {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #0000000d;
+}
+.card h3 { color: #737f94; font-size: 15px; }
+.card h2 { color: #344b91; margin-top: 8px; }
+.panel { margin-bottom: 22px; }
+.panel h2 { margin-bottom: 16px; }
+form, .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+input, select, button {
+    padding: 11px;
+    border: 1px solid #d6dce8;
+    border-radius: 7px;
+    font-size: 14px;
+}
+input, select { flex: 1; min-width: 150px; }
+button {
+    background: #344b91;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+button:hover { background: #24366d; }
+#task-list { list-style: none; margin-top: 18px; }
+#task-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    border-bottom: 1px solid #edf0f5;
+}
+.task-info { flex: 1; }
+.task-info small { display: block; color: #7b8496; }
+.task-info.done strong { text-decoration: line-through; color: #87909f; }
+.actions { display: flex; gap: 6px; }
+.actions button { padding: 7px 10px; }
+.delete { background: #d94343; }
+.complete { background: #21865a; }
+.priority { font-weight: bold; }
+.high { color: #d94343; }
+.medium { color: #c08022; }
+.low { color: #21865a; }
+footer { text-align: center; color: #777; padding: 20px; }
+@media(max-width: 600px) {
+    #task-list li { align-items: flex-start; flex-direction: column; }
+    .actions { width: 100%; }
+}
