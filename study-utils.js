@@ -265,3 +265,29 @@ function getSessionsForSubject(sessions, subject) {
         s.subject?.toLowerCase() === subject.toLowerCase()
     );
 }
+function generateStudyReport(tasks, sessions) {
+    const subjects = getSubjectStudyHours(sessions);
+
+    return {
+        totalTasks: tasks.length,
+        completed: tasks.filter(t => t.completed).length,
+        pending: tasks.filter(t => !t.completed).length,
+        totalHours: getTotalStudyHours(sessions),
+        subjectBreakdown: subjects
+    };
+}
+
+function getTaskCompletionBySubject(tasks) {
+    return tasks.reduce((result, task) => {
+        const subject = task.subject || "Other";
+
+        if (!result[subject]) {
+            result[subject] = { total: 0, completed: 0 };
+        }
+
+        result[subject].total++;
+        if (task.completed) result[subject].completed++;
+
+        return result;
+    }, {});
+}
