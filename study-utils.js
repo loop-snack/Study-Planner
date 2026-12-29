@@ -332,3 +332,22 @@ function getTasksDueThisMonth(tasks) {
             date.getFullYear() === now.getFullYear();
     });
 }
+function getTasksByKeyword(tasks, keyword) {
+    const query = keyword.trim().toLowerCase();
+
+    return tasks.filter(task =>
+        [task.title, task.subject, task.description]
+            .filter(Boolean)
+            .join(" ")
+            .toLowerCase()
+            .includes(query)
+    );
+}
+
+function getUniqueSubjects(tasks) {
+    return [...new Set(tasks.map(t => t.subject).filter(Boolean))];
+}
+
+function getTasksBySubject(tasks, subject) {
+    return tasks.filter(task => task.subject === subject);
+}
