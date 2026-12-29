@@ -184,3 +184,24 @@ function getMostStudiedSubject(sessions) {
     if (!subjects.length) return null;
     return subjects.sort((a, b) => b[1] - a[1])[0][0];
 }
+function getTasksBySubjectAndStatus(tasks, subject, completed) {
+    return tasks.filter(task =>
+        task.subject === subject && task.completed === completed
+    );
+}
+
+function getTaskPrioritySummary(tasks) {
+    return tasks.reduce((summary, task) => {
+        const priority = task.priority || "Normal";
+        summary[priority] = (summary[priority] || 0) + 1;
+        return summary;
+    }, {});
+}
+
+function getNextDeadline(tasks) {
+    const pending = tasks
+        .filter(task => !task.completed && task.deadline)
+        .sort((a, b) => new Date(a.deadline) - new Date(b.deadline));
+
+    return pending.length ? pending[0] : null;
+}
