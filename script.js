@@ -169,3 +169,9 @@ document.getElementById("export-btn").addEventListener("click", () => {
 
     URL.revokeObjectURL(url);
 });
+
+// Check whether a study task is overdue
+function isTaskOverdue(task) {
+    if (!task.deadline || task.completed) return false;
+    return new Date(task.deadline) < new Date().setHours(0,0,0,0);
+}
