@@ -135,3 +135,37 @@ document.getElementById("status-filter").addEventListener("change", renderTasks)
 document.getElementById("priority-filter").addEventListener("change", renderTasks);
 
 renderTasks();
+
+// Export study tasks to CSV
+document.getElementById("export-btn").addEventListener("click", () => {
+    if (!tasks.length) {
+        alert("No tasks available to export!");
+        return;
+    }
+
+    const headers = ["Task", "Subject", "Deadline", "Priority", "Status"];
+
+    const rows = tasks.map(task => [
+        task.name,
+        task.subject,
+        task.deadline,
+        task.priority,
+        task.status
+    ]);
+
+    const csv = [headers, ...rows]
+        .map(row => row.map(value =>
+            '"' + String(value).replace(/"/g, '""') + '"'
+        ).join(","))
+        .join("\n");
+
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "study-tasks.csv";
+    link.click();
+
+    URL.revokeObjectURL(url);
+});
