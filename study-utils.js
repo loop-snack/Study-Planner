@@ -77,3 +77,45 @@ function getStudySummary(tasks, sessions) {
         averageStudyHours: calculateAverageStudyHours(sessions)
     };
 }
+function getTasksByPriority(tasks, priority) {
+    return tasks.filter(task =>
+        task.priority?.toLowerCase() === priority.toLowerCase()
+    );
+}
+
+function getSubjectStatistics(tasks) {
+    return tasks.reduce((stats, task) => {
+        const subject = task.subject || "Other";
+
+        if (!stats[subject]) {
+            stats[subject] = { total: 0, completed: 0, pending: 0 };
+        }
+
+        stats[subject].total++;
+
+        if (task.completed) {
+            stats[subject].completed++;
+        } else {
+            stats[subject].pending++;
+        }
+
+        return stats;
+    }, {});
+}
+
+function getTaskCompletionRate(tasks) {
+    if (!tasks.length) return 0;
+
+    return Math.round(
+        tasks.filter(task => task.completed).length / tasks.length * 100
+    );
+}
+
+function getTasksDueToday(tasks) {
+    const today = new Date().toDateString();
+
+    return tasks.filter(task =>
+        !task.completed &&
+        new Date(task.deadline).toDateString() === today
+    );
+}
