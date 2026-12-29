@@ -241,3 +241,27 @@ function getTasksWithoutDeadline(tasks) {
 function getTasksByCompletion(tasks, completed = true) {
     return tasks.filter(task => task.completed === completed);
 }
+function getStudyHoursBySubject(sessions) {
+    return sessions.reduce((summary, session) => {
+        const subject = session.subject || "Other";
+        summary[subject] = (summary[subject] || 0) +
+            Number(session.hours || 0);
+        return summary;
+    }, {});
+}
+
+function getStudySessionRange(sessions) {
+    if (!sessions.length) return { minimum: 0, maximum: 0 };
+
+    const hours = sessions.map(s => Number(s.hours || 0));
+    return {
+        minimum: Math.min(...hours),
+        maximum: Math.max(...hours)
+    };
+}
+
+function getSessionsForSubject(sessions, subject) {
+    return sessions.filter(s =>
+        s.subject?.toLowerCase() === subject.toLowerCase()
+    );
+}
