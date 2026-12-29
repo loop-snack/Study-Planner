@@ -224,3 +224,20 @@ function getStudySessionAverage(sessions) {
         ? sessions.reduce((sum, s) => sum + Number(s.hours || 0), 0) / sessions.length
         : 0;
 }
+function exportStudySummary(tasks, sessions) {
+    return {
+        generatedAt: new Date().toISOString(),
+        totalTasks: tasks.length,
+        completedTasks: tasks.filter(t => t.completed).length,
+        pendingTasks: tasks.filter(t => !t.completed).length,
+        totalStudyHours: getTotalStudyHours(sessions)
+    };
+}
+
+function getTasksWithoutDeadline(tasks) {
+    return tasks.filter(task => !task.deadline);
+}
+
+function getTasksByCompletion(tasks, completed = true) {
+    return tasks.filter(task => task.completed === completed);
+}
