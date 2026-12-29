@@ -351,3 +351,31 @@ function getUniqueSubjects(tasks) {
 function getTasksBySubject(tasks, subject) {
     return tasks.filter(task => task.subject === subject);
 }
+function validateStudyTask(task) {
+    const errors = [];
+
+    if (!task || typeof task !== "object") {
+        return ["Task must be an object."];
+    }
+
+    if (!task.title || !task.title.trim()) {
+        errors.push("Task title is required.");
+    }
+
+    if (!task.subject || !task.subject.trim()) {
+        errors.push("Subject is required.");
+    }
+
+    if (task.deadline && !isValidDeadline(task.deadline)) {
+        errors.push("Deadline is invalid.");
+    }
+
+    return errors;
+}
+
+function getTasksDueSoon(tasks, days = 7) {
+    return tasks.filter(task => {
+        const remaining = getDaysUntilDeadline(task.deadline);
+        return !task.completed && remaining >= 0 && remaining <= days;
+    });
+}
