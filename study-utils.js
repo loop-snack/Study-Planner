@@ -379,3 +379,18 @@ function getTasksDueSoon(tasks, days = 7) {
         return !task.completed && remaining >= 0 && remaining <= days;
     });
 }
+function getStudyTasksByStatus(tasks, status) {
+    return tasks.filter(task =>
+        status === "completed" ? task.completed : !task.completed
+    );
+}
+
+function sortTasksByDeadline(tasks) {
+    return [...tasks].sort((a, b) =>
+        new Date(a.deadline) - new Date(b.deadline)
+    );
+}
+
+function getTasksWithoutSubject(tasks) {
+    return tasks.filter(task => !task.subject);
+}
